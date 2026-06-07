@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "772528103229",
+    "project_id": "zoojourney-2db10",
+    "storage_bucket": "zoojourney-2db10.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:772528103229:android:5939bbb420a62d9fcb2f54",
+        "android_client_info": {
+          "package_name": "com.example.zoojourney"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "772528103229-m4mtlj4eootlrmbm1gtpktste3481sqj.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGbW0IylIorunwwoZkkYA1WRSvWum3Oec"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "772528103229-m4mtlj4eootlrmbm1gtpktste3481sqj.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
