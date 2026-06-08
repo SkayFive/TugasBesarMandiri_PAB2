@@ -107,7 +107,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text('Batal',),
+            child: Text('Batal'),
           ),
 
           TextButton(
@@ -142,7 +142,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       // Gunakan SingleChildScrollView agar layar bisa di-scroll jika menu panjang
       body: isLoading
-          ? const Center(child: CircularProgressIndicator(color: Colors.green,))
+          ? const Center(child: CircularProgressIndicator(color: Colors.green))
           : SingleChildScrollView(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
@@ -202,10 +202,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                       onTap: () {
                         // navigasi ke favorite screen
-                        Navigator.pushReplacementNamed(
-                          context,
-                          '/mainScreen',
-                        );
+                        Navigator.pushReplacementNamed(context, '/mainScreen');
                       },
                     ),
 

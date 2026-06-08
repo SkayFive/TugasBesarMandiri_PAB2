@@ -112,7 +112,7 @@ class _DetailScreenState extends State<DetailScreen> {
           });
 
       _commentController.clear();
-      FocusScope.of(context).unfocus();
+      // FocusScope.of(context).unfocus();
     } catch (e) {
       ScaffoldMessenger.of(
         context,
@@ -457,7 +457,7 @@ class _DetailScreenState extends State<DetailScreen> {
                                 .collection('posts')
                                 .doc(widget.post.id)
                                 .collection('comments')
-                                .orderBy('createdAt', descending: true)
+                                .orderBy('createdAt', descending: false)
                                 .snapshots(),
                             builder: (context, snapshot) {
                               if (snapshot.connectionState ==
@@ -583,109 +583,54 @@ class _DetailScreenState extends State<DetailScreen> {
                                                       ),
                                                     ),
 
-                                                    // --- TITIK TIGA KANAN ATAS (HANYA MUNCUL JIKA INI KOMENTARKU) ---
+                                                    // titik tiga hanya muncul kalau itu komntar kita atau user yang login
                                                     if (isMyComment)
-                                                      InkWell(
-                                                        onTap: () {
-                                                          // munculkan menu dari bawah layar
-                                                          showBottomSheet(
-                                                            context: context,
-                                                            shape: const RoundedRectangleBorder(
-                                                              borderRadius:
-                                                                  BorderRadius.vertical(
-                                                                    top:
-                                                                        Radius.circular(
-                                                                          20,
-                                                                        ),
-                                                                  ),
-                                                            ),
-                                                            builder: (context) => SafeArea(
-                                                              child: Column(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
-                                                                children: [
-                                                                  const SizedBox(
-                                                                    height: 12,
-                                                                  ),
-                                                                  // Garis abu-abu kecil
-                                                                  Container(
-                                                                    width: 40,
-                                                                    height: 5,
-                                                                    decoration: BoxDecoration(
-                                                                      color: Colors
-                                                                          .grey
-                                                                          .shade300,
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                            10,
-                                                                          ),
-                                                                    ),
-                                                                  ),
-                                                                  const SizedBox(
-                                                                    height: 16,
-                                                                  ),
-                                                                  // tombol hapus
-                                                                  ListTile(
-                                                                    leading: Container(
-                                                                      padding:
-                                                                          const EdgeInsets.all(
-                                                                            8,
-                                                                          ),
-                                                                      decoration: BoxDecoration(
-                                                                        color: Colors
-                                                                            .red
-                                                                            .shade50,
-                                                                        shape: BoxShape
-                                                                            .circle,
-                                                                      ),
-                                                                      child: Icon(
-                                                                        Icons
-                                                                            .delete_outline,
-                                                                        color: Colors
-                                                                            .red
-                                                                            .shade600,
-                                                                      ),
-                                                                    ),
-                                                                    title: Text(
-                                                                      'Hapus Komentar',
-                                                                      style: TextStyle(
-                                                                        color: Colors
-                                                                            .red
-                                                                            .shade600,
-                                                                        fontWeight:
-                                                                            FontWeight.bold,
-                                                                      ),
-                                                                    ),
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                        context,
-                                                                      ); // Tutup menu bawahnya dulu
-                                                                      _deleteComment(
-                                                                        commentId,
-                                                                      ); // Lalu jalankan fungsi hapus + popup konfirmasi
-                                                                    },
-                                                                  ),
-                                                                  const SizedBox(
-                                                                    height: 16,
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          );
-                                                        },
-                                                        child: const Padding(
-                                                          padding:
-                                                              EdgeInsets.only(
-                                                                left: 8.0,
-                                                                bottom: 8.0,
-                                                              ),
-                                                          child: Icon(
-                                                            Icons.more_horiz,
-                                                            size: 20,
-                                                            color: Colors.grey,
-                                                          ),
+                                                      PopupMenuButton<String>(
+                                                        icon: const Icon(
+                                                          Icons.more_vert,
+                                                          color: Colors.grey,
+                                                          size: 20,
                                                         ),
+                                                        shape: RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius.circular(
+                                                                12,
+                                                              ),
+                                                        ),
+                                                        onSelected: (value) => {
+                                                          if (value == 'delete')
+                                                            {
+                                                              _deleteComment(
+                                                                commentId,
+                                                              ),
+                                                            },
+                                                        },
+                                                        itemBuilder: (context) => [
+                                                          const PopupMenuItem(
+                                                            value: 'delete',
+                                                            child: Row(
+                                                              children: [
+                                                                Icon(
+                                                                  Icons
+                                                                      .delete_outline,
+                                                                  color: Colors
+                                                                      .red,
+                                                                ),
+                                                                SizedBox(
+                                                                  width: 10,
+                                                                ),
+
+                                                                Text(
+                                                                  'Hapus Komentar',
+                                                                  style: TextStyle(
+                                                                    color: Colors
+                                                                        .red,
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
                                                   ],
                                                 ),

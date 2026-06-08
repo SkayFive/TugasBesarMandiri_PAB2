@@ -16,6 +16,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String _userName = 'Explorer';
+  bool _isAdmin = false;
 
   // variabel untuk pencarian
   final TextEditingController _searchController = TextEditingController();
@@ -63,6 +64,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 (data['username'] as String?) ??
                 user.displayName ??
                 'ZooExplorer';
+
+            // Cek Role admin
+            _isAdmin = (data['role'] == 'admin');
           });
         } else {
           setState(() {
@@ -314,13 +318,15 @@ class _HomeScreenState extends State<HomeScreen> {
                           itemBuilder: (context, index) {
                             final post = posts[index];
 
-                            final isOwner =
+                            final isRealOwner =
                                 currentUserId != null &&
                                 post.userId == currentUserId;
 
+                            final canModerate = isRealOwner || _isAdmin;
+
                             return PostListItem(
                               key: ValueKey(post.id),
-                              isOwner: isOwner,
+                              isOwner: canModerate,
                               post: post,
                             );
                           },
